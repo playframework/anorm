@@ -24,7 +24,7 @@ val specs2Test = Seq(
   "specs2-matcher-extra"
 ).map(n => "org.specs2" %% n % "4.23.0" % Test)
 
-lazy val acolyte = "org.eu.acolyte" %% "jdbc-scala" % "1.2.11" % Test
+lazy val acolyte = "org.eu.acolyte" %% "jdbc-scala" % "1.3.1" % Test
 
 // Licensing
 import sbtheader.HeaderPlugin.autoImport.HeaderPattern.commentBetween
