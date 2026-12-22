@@ -14,13 +14,4 @@ permissions:
 
 jobs:
   dependency-graph:
-    name: Submit dependencies to GitHub
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          ref: ${{ inputs.ref }}
-          persist-credentials: false
-      - uses: sbt/setup-sbt@20cf087132cf939c160f0e53f87ba33634003e3e # v1.5.16
-      - uses: scalacenter/sbt-dependency-submission@7b2f7e1418cb4a77fee99f9eb07c3f7577b9a867 # v3
+    uses: playframework/.github/.github/workflows/dependency-graph.yml@897d08a0a73f0906066bd4e8daf60a2ea636b546 # v4.9.0
