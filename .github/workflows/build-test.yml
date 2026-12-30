@@ -7,6 +7,8 @@ on:
     branches:
       - main # Check branch after merge
 
+permissions: {}
+
 concurrency:
   # Only run once for latest commit per ref and cancel other (previous) runs.
   group: ci-${{ github.ref }}
@@ -15,17 +17,23 @@ concurrency:
 jobs:
   check-code-style:
     name: Code Style
-    uses: playframework/.github/.github/workflows/cmd.yml@v4
+    permissions:
+      contents: read
+    uses: playframework/.github/.github/workflows/cmd.yml@1746ba593e4be39e00bd19ebf1c3247f67ec6dce # v4.3.0
     with:
       cmd: sbt validateCode
 
   check-binary-compatibility:
     name: Binary Compatibility
-    uses: playframework/.github/.github/workflows/binary-check.yml@v4
+    permissions:
+      contents: read
+    uses: playframework/.github/.github/workflows/binary-check.yml@1746ba593e4be39e00bd19ebf1c3247f67ec6dce # v4.3.0
 
   check-docs:
     name: Docs
-    uses: playframework/.github/.github/workflows/cmd.yml@v4
+    permissions:
+      contents: read
+    uses: playframework/.github/.github/workflows/cmd.yml@1746ba593e4be39e00bd19ebf1c3247f67ec6dce # v4.3.0
     with:
       java: 25, 21, 17
       scala: 2.13.x, 3.3.x, 3.9.x, 3.next
@@ -37,7 +45,9 @@ jobs:
       - "check-code-style"
       - "check-binary-compatibility"
       - "check-docs"
-    uses: playframework/.github/.github/workflows/cmd.yml@v4
+    permissions:
+      contents: read
+    uses: playframework/.github/.github/workflows/cmd.yml@1746ba593e4be39e00bd19ebf1c3247f67ec6dce # v4.3.0
     with:
       java: 25, 21, 17
       scala: 2.13.x, 3.3.x, 3.9.x, 3.next
@@ -48,4 +58,6 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: # Should be last
       - "tests"
-    uses: playframework/.github/.github/workflows/rtm.yml@v4
+    permissions:
+      contents: read
+    uses: playframework/.github/.github/workflows/rtm.yml@1746ba593e4be39e00bd19ebf1c3247f67ec6dce # v4.3.0

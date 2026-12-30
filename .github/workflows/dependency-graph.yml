@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   dependency-graph:
-    uses: playframework/.github/.github/workflows/dependency-graph.yml@v4
+    uses: playframework/.github/.github/workflows/dependency-graph.yml@897d08a0a73f0906066bd4e8daf60a2ea636b546 # v4.9.0
