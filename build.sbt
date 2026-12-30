@@ -24,7 +24,7 @@ val specs2Test = Seq(
   "specs2-matcher-extra"
 ).map(n => "org.specs2" %% n % "4.23.0" % Test)
 
-lazy val acolyte = "org.eu.acolyte" %% "jdbc-scala" % "1.2.11" % Test
+lazy val acolyte = "org.eu.acolyte" %% "jdbc-scala" % "1.3.1" % Test
 
 // Licensing
 import sbtheader.HeaderPlugin.autoImport.HeaderPattern.commentBetween
@@ -205,7 +205,7 @@ lazy val `anorm-core` = project
         Seq(
           "org.scala-lang.modules" %% "scala-parser-combinators" % parserCombinatorsVer.value,
           "org.scala-lang.modules" %% "scala-xml"                % xmlVer    % Test,
-          "com.h2database"          % "h2"                       % "2.5.252" % Test,
+          "com.h2database"          % "h2"                       % "2.6.260" % Test,
           acolyte
         ) ++ specs2Test
       },
@@ -270,7 +270,7 @@ lazy val `anorm-pekko` = project
 
 // ---
 
-lazy val pgVer = sys.env.get("POSTGRES_VERSION").getOrElse("42.7.14")
+lazy val pgVer = sys.env.get("POSTGRES_VERSION").getOrElse("42.7.15")
 
 lazy val `anorm-postgres` = project
   .in(file("postgres"))
@@ -302,7 +302,7 @@ lazy val `anorm-enumeratum` = project
         if (scalaBinaryVersion.value != "3") {
           Seq(
             "org.scala-lang.modules" %% "scala-xml"  % xmlVer % Test,
-            "com.beachape"           %% "enumeratum" % "1.9.8",
+            "com.beachape"           %% "enumeratum" % "1.9.9",
             acolyte
           ) ++ specs2Test
         } else {
@@ -319,9 +319,9 @@ lazy val `anorm-joda` = project
     Seq(
       mimaPreviousArtifacts := Set.empty,
       libraryDependencies ++= Seq(
-        "joda-time"      % "joda-time"    % "2.15.1",
+        "joda-time"      % "joda-time"    % "2.15.2",
         "org.joda"       % "joda-convert" % "3.0.1",
-        "com.h2database" % "h2"           % "2.5.252" % Test,
+        "com.h2database" % "h2"           % "2.6.260" % Test,
         acolyte
       ) ++ specs2Test
     ) ++ licensing
